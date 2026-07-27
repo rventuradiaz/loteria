@@ -43,6 +43,7 @@
 
 
 library(stats)
+library(keyring)
 setwd("D:/Dropbox/R/projects/loteria")
 cPath <- getwd()
 source(paste(cPath,"/src/fnc_logger.R",sep = ""))
@@ -431,10 +432,11 @@ if(checkBetIsDistinct(bet)){break}
 logit("Step: ","Enviar apuestas a Trello")
 
 
-subject <- switch(j, "NEXT MONDAY 08:00 - APUESTA PRIMITIVA", "NEXT THURSDAY 08:00 - APUESTA PRIMITIVA", "NEXT SATURDAY 08:00 - APUESTA PRIMITIVA")
+  subject <- switch(j, "NEXT MONDAY 08:00 - APUESTA PRIMITIVA", "NEXT THURSDAY 08:00 - APUESTA PRIMITIVA", "NEXT SATURDAY 08:00 - APUESTA PRIMITIVA")
 
 # debug(send_bet_gmail)
-send_bet_gmail(bet, subject)
+  file_path <-  keyring::key_get ("loterias:GoogleAuthConfigure", username = "OAuth" )
+send_bet_gmail(bet, subject, p_path = file_path)
 }
 
 logit("Step: ","Guardar datos sorteos anteriores")

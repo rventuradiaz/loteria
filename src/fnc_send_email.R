@@ -1,5 +1,6 @@
 send_bet <- function(bet,subject_){
 require(RDCOMClient)
+  require(keyring)
 body_ <- "Apuesta: \n"
 for (i in bet){
   body_ <- paste(body_, i, sep = "\n")
@@ -10,7 +11,7 @@ OutApp <- COMCreate("Outlook.Application")
 ## create an email 
 outMail = OutApp$CreateItem(0)
 ## configure  email parameter 
-outMail[["To"]] = "rventura1+dscvxxwdjvfkm2z40yde@boards.trello.com"
+outMail[["To"]] = keyring::key_get("loterias:GoogleAuthConfigure", "Email")
 outMail[["subject"]] = subject_
 outMail[["body"]] = body_
 # outMail[["SentOnBehalfOfName"]] = from_
@@ -27,19 +28,20 @@ tryCatch({
 )
 } 
 
-send_bet_gmail <- function(bet,subject)
+send_bet_gmail <- function(bet,subject,p_path)
 {
   require(gmailr)
   require(dplyr)
+  require(keyring)
   tryCatch({
   body_ <- "Apuesta: \n"
   for (i in bet){
     body_ <- paste(body_, i, sep = "\n")
   }
-  gm_auth_configure(path = "D:\\Users\\rave1\\OneDrive\\Documents\\SendUsingR.json")
+  gm_auth_configure(path = p_path)
   my_email_message <-gm_mime() %>%
-    gm_to("rventura1+dscvxxwdjvfkm2z40yde@boards.trello.com") %>%
-    gm_from("rventuradiaz@gmail.com") %>%
+    gm_to(keyring::key_get("loterias:GoogleAuthConfigure", "Email")) %>%
+    gm_from(keyring::key_get("loterias:GoogleAuthConfigure", "EmailFrom")) %>%
     gm_subject(subject) %>%
     gm_text_body(body_)
   
