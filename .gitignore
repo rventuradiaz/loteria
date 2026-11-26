@@ -8,3 +8,24 @@ node_modules/
 *.log
 *.json
 *.txt
+loterias.html
+muestreo.R
+sorteos-anteriores.rds
+sorteos-js-web-scraping.R
+	.gitignore.tmp.30308.0ea0cfbce535
+	.gitignore.tmp.30308.b2f41917218e
+	.gitignore.tmp.30308.bf4d639fcf25
+	CLAUDE.md
+	Rplots.pdf
+	backup/
+	debug_scrape.js.tmp.17032.b3c76f709e9d
+	debug_scrape.js.tmp.17032.d15d76679a73
+	inspect_api.js.tmp.17032.31ffead950b1
+	scrape_loterias.js.tmp.17032.345050db1e9b
+	scrape_loterias.js.tmp.17032.99aca9a264c7
+	scrape_loterias.js.tmp.17032.bca5a5cd39b6
+	scrape_loterias_historico.js
+	scrape_loterias_historico.js.tmp.15568.0168cf5cf1c7
+	scrape_loterias_historico.js.tmp.15568.49625e2f6352
+	setup-scheduler.ps1.tmp.30308.f5b51f2ef794
+	sorteos-js-web-scraping.R.tmp.17032.4ab8de22151d
