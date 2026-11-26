@@ -25,8 +25,6 @@ resultados_sorteos_primitiva <- read_html("loterias.html") %>%
   as.integer() %>%
   matrix(ncol = 6, byrow = TRUE)
 
-  resultados_sorteos_primitiva <- resultados_sorteos_primitiva[seq(1,nrow(resultados_sorteos_primitiva),2),]
-
 
 fecha_sorteos_primitiva <- read_html("loterias.html") %>%
   html_nodes(xpath = '//*[@class="c-resultados-buscador__primitiva c-resultado-sorteo--primitiva"]') %>%

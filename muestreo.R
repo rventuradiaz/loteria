@@ -410,7 +410,7 @@ repeat {
       index <- match(diff_ap, set_apuesta$diff)
       mat_apuesta <- matrix(ncol= 6, set_apuesta$apuesta, byrow = FALSE)
       bet <- sort(mat_apuesta[index,])
-      logit("Bet: ",cat(bet))
+      logit("Bet: ", paste(bet, collapse = " "))
       break
     }
     
@@ -418,7 +418,7 @@ repeat {
       index <- match(diff_ap, set_apuesta$diff)
       mat_apuesta <- matrix(ncol= 6, set_apuesta$apuesta, byrow = FALSE)
       bet <- sort(mat_apuesta[index,])
-      logit("Bet: ",cat(bet))
+      logit("Bet: ", paste(bet, collapse = " "))
       break
     }
     
